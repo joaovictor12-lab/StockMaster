@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produto | StockMaster Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Formulario de cadastro e edicao de produto. -->
+    <div id="sidebar"></div>
+    <main class="st-content p-3 p-lg-4">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h1 class="h3 mb-1" id="form-title">Novo produto</h1>
+          <p class="text-muted mb-0">Dados cadastrais e fiscais basicos</p>
+        </div>
+        <button class="btn btn-outline-secondary d-lg-none" id="sidebar-toggle" type="button"><i class="bi bi-list"></i></button>
+      </div>
+      <form class="card st-card" id="product-form" enctype="multipart/form-data">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <label class="form-label" for="nome">Nome</label>
+              <input class="form-control" id="nome" name="nome" required>
+            </div>
+            <div class="col-12 col-lg-3">
+              <label class="form-label" for="codigo_barras">Codigo de barras</label>
+              <input class="form-control" id="codigo_barras" name="codigo_barras">
+            </div>
+            <div class="col-12 col-lg-3">
+              <label class="form-label" for="sku">SKU</label>
+              <input class="form-control" id="sku" name="sku">
+            </div>
+            <div class="col-12 col-lg-6">
+              <label class="form-label" for="categoria_id">Categoria</label>
+              <select class="form-select" id="categoria_id" name="categoria_id"></select>
+            </div>
+            <div class="col-12 col-lg-6">
+              <label class="form-label" for="fornecedor_id">Fornecedor</label>
+              <select class="form-select" id="fornecedor_id" name="fornecedor_id"></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="descricao">Descricao</label>
+              <textarea class="form-control" id="descricao" name="descricao" rows="3"></textarea>
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="quantidade_atual">Quantidade atual</label>
+              <input class="form-control" id="quantidade_atual" name="quantidade_atual" type="number" step="0.001" min="0" value="0">
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="estoque_minimo">Estoque minimo</label>
+              <input class="form-control" id="estoque_minimo" name="estoque_minimo" type="number" step="0.001" min="0" value="0">
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="preco_custo">Preco de custo</label>
+              <input class="form-control" id="preco_custo" name="preco_custo" type="number" step="0.01" min="0" value="0">
+            </div>
+            <div class="col-12 col-md-3">
+              <label class="form-label" for="preco_venda">Preco de venda</label>
+              <input class="form-control" id="preco_venda" name="preco_venda" type="number" step="0.01" min="0" value="0">
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="imagem">Imagem</label>
+              <input class="form-control" id="imagem" name="imagem" type="file" accept=".jpg,.jpeg,.png">
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-end gap-2">
+          <a class="btn btn-outline-secondary" href="/pages/produtos.html">Cancelar</a>
+          <button class="btn btn-primary" type="submit"><i class="bi bi-check-lg me-2"></i>Salvar</button>
+        </div>
+      </form>
+    </main>
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/product-form.js"></script>
+  </body>
+</html>

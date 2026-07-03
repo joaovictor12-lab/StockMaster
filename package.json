@@ -1,0 +1,41 @@
+{
+  "name": "stockmaster-pro",
+  "version": "1.0.0",
+  "description": "Sistema profissional de gerenciamento de estoque para pequenas e medias empresas.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:migrate": "node scripts/run-sql.js database/migrations/001_create_stockmaster_schema.sql",
+    "db:seed": "node scripts/run-sql.js database/seed/001_seed_initial_data.sql",
+    "create:admin": "node scripts/create-admin.js"
+  },
+  "keywords": [
+    "estoque",
+    "node",
+    "express",
+    "postgresql"
+  ],
+  "author": "Joao Victor Martins",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "pdfkit": "^0.16.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

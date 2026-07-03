@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produtos | StockMaster Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Listagem principal de produtos. -->
+    <div id="sidebar"></div>
+    <main class="st-content p-3 p-lg-4">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h1 class="h3 mb-1">Produtos</h1>
+          <p class="text-muted mb-0">Cadastro e consulta de estoque</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary d-lg-none" id="sidebar-toggle" type="button"><i class="bi bi-list"></i></button>
+          <a class="btn btn-primary" href="/pages/produto-form.html"><i class="bi bi-plus-lg me-2"></i>Novo</a>
+        </div>
+      </div>
+      <section class="card st-card">
+        <div class="card-body">
+          <form class="row g-2 mb-3" id="search-form">
+            <div class="col-12 col-md-10">
+              <label class="visually-hidden" for="search-input">Buscar</label>
+              <input class="form-control" id="search-input" type="search" placeholder="Nome, codigo de barras ou SKU">
+            </div>
+            <div class="col-12 col-md-2 d-grid">
+              <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search me-2"></i>Buscar</button>
+            </div>
+          </form>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Qtd.</th>
+                  <th>Custo</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody id="products-body"></tbody>
+            </table>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-outline-secondary btn-sm" id="prev-page" type="button"><i class="bi bi-chevron-left"></i></button>
+            <span class="text-muted small" id="page-label">Pagina 1 de 1</span>
+            <button class="btn btn-outline-secondary btn-sm" id="next-page" type="button"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/products.js"></script>
+  </body>
+</html>

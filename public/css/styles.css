@@ -1,0 +1,85 @@
+/* Estilos globais do StockMaster Pro sobre Bootstrap 5. */
+:root {
+  --st-sidebar-width: 264px;
+  --st-background: #f8f9fa;
+  --st-sidebar: #212529;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--st-background);
+  font-family: Inter, Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.st-login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.st-login-panel {
+  width: min(420px, calc(100vw - 32px));
+  border-radius: 8px;
+}
+
+.st-shell {
+  min-height: 100vh;
+}
+
+.st-sidebar {
+  width: var(--st-sidebar-width);
+  min-height: 100vh;
+  background: var(--st-sidebar);
+  color: #fff;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1030;
+}
+
+.st-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.76);
+  border-radius: 8px;
+}
+
+.st-sidebar .nav-link:hover,
+.st-sidebar .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.st-content {
+  margin-left: var(--st-sidebar-width);
+  min-height: 100vh;
+}
+
+.st-card {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 0.5rem 1.5rem rgba(33, 37, 41, 0.08);
+}
+
+.st-table-actions {
+  width: 124px;
+}
+
+.st-product-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e9ecef;
+}
+
+@media (max-width: 991.98px) {
+  .st-sidebar {
+    transform: translateX(-100%);
+    transition: transform 160ms ease;
+  }
+
+  .st-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .st-content {
+    margin-left: 0;
+  }
+}
