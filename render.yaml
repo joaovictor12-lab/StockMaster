@@ -2,7 +2,7 @@ services:
   - type: web
     runtime: node
     name: stockmaster-pro
-    repo: https://github.com/joaovictor12-lab/stockmaster-pro
+    repo: https://github.com/joaovictor12-lab/StockMaster
     branch: main
     plan: starter
     region: oregon
