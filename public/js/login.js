@@ -16,18 +16,22 @@ async function handleLogin(event) {
       email: form.email.value,
       senha: form.senha.value
     };
-    const response = await apiRequest('/auth/login', {
+    const response = await apiRequest('auth/login', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
     setToken(response.data.token);
     setUser(response.data.user);
-    window.location.href = '/pages/dashboard.html';
+    // Redirecionamento relativo — a página login está em public/pages/
+    window.location.href = 'dashboard.html';
   } catch (error) {
-    showToast(error.message, 'danger');
+    showToast(error.message || 'Erro desconhecido', 'danger');
   } finally {
     setButtonLoading(button, false);
   }
 }
 
-document.getElementById('login-form').addEventListener('submit', handleLogin);
+const loginForm = document.getElementById('login-form');
+if (loginForm) {
+  loginForm.addEventListener('submit', handleLogin);
+}
