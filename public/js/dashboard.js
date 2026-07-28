@@ -1,3 +1,4 @@
+// public/js/dashboard.js
 // Comportamento da pagina de dashboard.
 requireAuth();
 renderSidebar('dashboard');
@@ -10,7 +11,8 @@ bindSidebarToggle();
  * @returns {void} Nao retorna valor.
  */
 function setMetric(id, value) {
-  document.getElementById(id).textContent = value;
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
 }
 
 /**
@@ -18,12 +20,12 @@ function setMetric(id, value) {
  * @returns {Promise<void>} Nao retorna valor.
  */
 async function loadMetrics() {
-  const response = await apiRequest('/dashboard/metrics');
-  const metrics = response.data;
-  setMetric('metric-stock', Number(metrics.total_estoque).toLocaleString('pt-BR'));
-  setMetric('metric-value', formatCurrency(metrics.valor_total));
-  setMetric('metric-low', metrics.produtos_baixo_estoque);
-  setMetric('metric-products', metrics.total_produtos);
+  const response = await apiRequest('dashboard/metrics');
+  const metrics = response && response.data ? response.data : {};
+  setMetric('metric-stock', Number(metrics.total_estoque || 0).toLocaleString('pt-BR'));
+  setMetric('metric-value', formatCurrency(metrics.valor_total || 0));
+  setMetric('metric-low', metrics.produtos_baixo_estoque || 0);
+  setMetric('metric-products', metrics.total_produtos || 0);
 }
 
 /**
@@ -31,16 +33,17 @@ async function loadMetrics() {
  * @returns {Promise<void>} Nao retorna valor.
  */
 async function loadChart() {
-  const response = await apiRequest('/dashboard/chart');
+  const response = await apiRequest('dashboard/chart');
   const context = document.getElementById('stock-chart');
+  if (!context || !response || !response.data) return;
 
   new Chart(context, {
     type: 'bar',
     data: {
-      labels: response.data.labels,
+      labels: response.data.labels || [],
       datasets: [{
         label: 'Quantidade em estoque',
-        data: response.data.values,
+        data: response.data.values || [],
         backgroundColor: '#0d6efd'
       }]
     },
@@ -60,7 +63,7 @@ async function initDashboard() {
   try {
     await Promise.all([loadMetrics(), loadChart()]);
   } catch (error) {
-    showToast(error.message, 'danger');
+    showToast(error.message || 'Erro ao carregar dados do dashboard', 'danger');
   }
 }
 
